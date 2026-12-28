@@ -26,7 +26,7 @@ Ruff, mypy and the tests for the change must pass before it is done.
 - Repeating a call must not create a duplicate.
 - Calculate "today" and "overdue" in the user's time zone, not UTC.
 - Code and commits are in English.
-- A change that matters to whoever uses or operates the server adds a line under `Unreleased` in `CHANGELOG.md`.
+- `CHANGELOG.md` follows [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/). Add a line under `Unreleased` only for a change that whoever uses or operates the server would notice. Say what changed in one short sentence, without implementation details. Development tooling and refactors stay out.
 
 ## Aurora DSQL
 
