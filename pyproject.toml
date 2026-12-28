@@ -5,6 +5,8 @@ description = "MCP server that stores one user's goals, tasks, plans and history
 requires-python = "==3.13.*"
 dependencies = [
     "aurora-dsql-sqlalchemy>=1.3.0",
+    "certifi>=2026.11.20",
+    "psycopg[binary,pool]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
 ]
@@ -12,8 +14,8 @@ dependencies = [
 [dependency-groups]
 dev = [
     "alembic>=1.20.1",
+    "botocore[crt]>=1.45.9",
     "mypy>=2.5.0",
-    "psycopg[binary]>=3.3.11",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
@@ -21,6 +23,13 @@ dev = [
 [tool.mypy]
 plugins = ["pydantic.mypy"]
 strict = true
+
+[[tool.mypy.overrides]]
+module = "aurora_dsql_sqlalchemy"
+follow_untyped_imports = true
+
+[tool.pytest]
+pythonpath = ["."]
 
 [tool.ruff.lint]
 extend-select = ["DTZ"]

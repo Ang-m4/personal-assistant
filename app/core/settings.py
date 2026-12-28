@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
     time_zone: ZoneInfo
+    database_url: str
 
 
 settings = Settings()
