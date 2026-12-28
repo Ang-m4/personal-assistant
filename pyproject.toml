@@ -15,4 +15,4 @@ dev = [
 strict = true
 
 [tool.ruff.lint]
-extend-select = ["DTZ"] # dates and times without a time zone
+extend-select = ["DTZ"]
