@@ -17,9 +17,13 @@ jobs:
         with:
           version: latest-known
           require-checksums: true
+      - uses: hashicorp/setup-terraform@v4.0.1
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy app
+      - run: terraform -chdir=infra init -backend=false -lockfile=readonly
+      - run: terraform -chdir=infra fmt -check
+      - run: terraform -chdir=infra validate
       - run: docker compose up -d --wait
       - run: uv run pytest
