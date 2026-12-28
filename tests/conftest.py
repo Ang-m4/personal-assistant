@@ -1,3 +1,4 @@
+import os
 from collections.abc import Iterator
 
 import psycopg
@@ -6,6 +7,11 @@ from psycopg import Connection, sql
 
 LOCAL_SERVER = "hostaddr=127.0.0.1 port=5432 user=postgres"
 TEST_DATABASE = "personal_assistant_test"
+
+os.environ["TIME_ZONE"] = "UTC"
+os.environ["DATABASE_URL"] = (
+    f"postgresql+psycopg://postgres@127.0.0.1:5432/{TEST_DATABASE}"
+)
 
 
 @pytest.fixture(scope="session")
