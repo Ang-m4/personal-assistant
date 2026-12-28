@@ -1,9 +1,7 @@
 # Changelog
 
-Changes that matter to whoever uses or operates the server. Versions follow [Semantic Versioning](https://semver.org).
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
-
-### Added
-
-- Project: Python 3.13, installed with `uv sync` from the committed lockfile.
