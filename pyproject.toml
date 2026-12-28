@@ -3,7 +3,9 @@ name = "personal-assistant"
 version = "0.1.0"
 description = "MCP server that stores one user's goals, tasks, plans and history"
 requires-python = "==3.13.*"
-dependencies = []
+dependencies = [
+    "pydantic-settings>=2.16.4",
+]
 
 [dependency-groups]
 dev = [
@@ -12,6 +14,7 @@ dev = [
 ]
 
 [tool.mypy]
+plugins = ["pydantic.mypy"]
 strict = true
 
 [tool.ruff.lint]
