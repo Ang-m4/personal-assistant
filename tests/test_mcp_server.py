@@ -9,9 +9,12 @@ from httpx2 import AsyncClient
 from starlette.testclient import TestClient
 
 from app.core.database import create_database_engine
+from app.core.settings import settings
 from app.entrypoints.mcp.server import app
 from app.services import health
 
+API_KEY = settings.api_key.get_secret_value()
+AUTHORIZATION = {"Authorization": f"Bearer {API_KEY}"}
 UNREACHABLE_DATABASE = "postgresql+psycopg://postgres@127.0.0.1:1/postgres"
 
 
@@ -22,7 +25,9 @@ def anyio_backend() -> str:
 
 @pytest.fixture
 def http_client() -> Iterator[TestClient]:
-    with TestClient(app, raise_server_exceptions=False) as client:
+    with TestClient(
+        app, headers=AUTHORIZATION, raise_server_exceptions=False
+    ) as client:
         yield client
 
 
@@ -33,7 +38,9 @@ def create_app_client(**options: Any) -> AsyncClient:
 @pytest.mark.anyio
 async def test_client_lists_and_calls_a_tool() -> None:
     transport = StreamableHttpTransport(
-        "http://127.0.0.1/mcp", httpx_client_factory=create_app_client
+        "http://127.0.0.1/mcp",
+        headers=AUTHORIZATION,
+        httpx_client_factory=create_app_client,
     )
 
     async with app.router.lifespan_context(app), Client(transport) as client:
@@ -70,3 +77,20 @@ def test_health_fails_when_the_database_is_down(
     monkeypatch.setattr(health, "engine", create_database_engine(UNREACHABLE_DATABASE))
 
     assert http_client.get("/health").status_code == 500
+
+
+@pytest.mark.parametrize("path", ["/mcp", "/health"])
+@pytest.mark.parametrize(
+    ("headers", "query"),
+    [
+        pytest.param({}, {}, id="no key"),
+        pytest.param({"Authorization": "Bearer wrong"}, {}, id="wrong key"),
+        pytest.param({}, {"api_key": API_KEY}, id="key in the URL"),
+    ],
+)
+def test_request_without_the_key_is_rejected(
+    path: str, headers: dict[str, str], query: dict[str, str]
+) -> None:
+    response = TestClient(app).post(path, headers=headers, params=query)
+
+    assert response.status_code == 401
