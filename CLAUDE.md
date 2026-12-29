@@ -8,6 +8,7 @@ MCP server that stores one user's goals, tasks, plans and history. Python 3.13 o
 uv sync
 docker compose up -d                   # local Postgres
 uv run alembic upgrade head
+uv run uvicorn app.entrypoints.mcp.server:app  # local server
 uv run pytest tests/path/test_file.py  # one test file
 uv run pytest
 uv run ruff check --fix .
