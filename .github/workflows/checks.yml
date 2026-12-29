@@ -25,5 +25,6 @@ jobs:
       - run: terraform -chdir=infra init -backend=false -lockfile=readonly
       - run: terraform -chdir=infra fmt -check
       - run: terraform -chdir=infra validate
+      - run: docker build .
       - run: docker compose up -d --wait
       - run: uv run pytest
