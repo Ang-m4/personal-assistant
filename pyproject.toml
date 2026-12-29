@@ -5,6 +5,7 @@ description = "MCP server that stores one user's goals, tasks, plans and history
 requires-python = "==3.13.*"
 dependencies = [
     "aurora-dsql-sqlalchemy>=1.3.0",
+    "boto3>=1.45.9",
     "certifi>=2026.11.20",
     "fastmcp>=4.2.12",
     "psycopg[binary,pool]>=3.3.11",
@@ -19,6 +20,7 @@ dev = [
     "botocore[crt]>=1.45.9",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
+    "pytest-env>=1.11.2",
     "ruff>=0.17.8",
 ]
 
@@ -30,8 +32,17 @@ strict = true
 module = "aurora_dsql_sqlalchemy"
 follow_untyped_imports = true
 
+[[tool.mypy.overrides]]
+module = "boto3"
+ignore_missing_imports = true
+
 [tool.pytest]
 pythonpath = ["."]
+
+[tool.pytest_env]
+TIME_ZONE = "UTC"
+DATABASE_URL = "postgresql+psycopg://postgres@127.0.0.1:5432/personal_assistant_test"
+API_KEY = "api-key-used-only-by-the-automated-tests"
 
 [tool.ruff.lint]
 extend-select = ["DTZ"]
