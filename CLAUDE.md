@@ -23,6 +23,7 @@ Ruff, mypy and the tests for the change must pass before it is done.
 
 - Imports go one way: `entrypoints -> services -> models`. Services never import FastMCP or FastAPI.
 - Tools hold no rules or queries. They call one service.
+- Everything has its place. Before creating a file, choose its folder by what the file does, not by what uses it.
 - Write integration tests only, no unit tests. Each test checks one behavior the system guarantees, through the service or tool that offers it. Test first what is most likely to fail and does the most damage, above all failures nobody would notice. Do not test code without logic of its own, and do not chase coverage.
 - Repeating a call must not create a duplicate.
 - Calculate "today" and "overdue" in the user's time zone, not UTC.
