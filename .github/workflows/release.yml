@@ -1,0 +1,35 @@
+---
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish the latest version in the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n '/^## \[[0-9]/{s/^## \[\([^]]*\)\] - .*/\1/p;q;}' CHANGELOG.md)
+          if [ -z "$version" ] || gh release view "v$version" > /dev/null 2>&1; then
+            exit 0
+          fi
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { in_version = 1; next }
+            in_version && /^(## |\[[^]]+\]: )/ { exit }
+            in_version
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --title "v$version" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md"
