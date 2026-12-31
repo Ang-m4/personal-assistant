@@ -22,9 +22,10 @@ resource "aws_lambda_function" "server" {
 
   environment {
     variables = {
-      API_KEY_PARAMETER = local.api_key_parameter
-      DATABASE_URL      = sensitive("auroradsql+psycopg://admin@${aws_dsql_cluster.main.identifier}.dsql.${data.aws_region.current.region}.on.aws/postgres")
-      TIME_ZONE         = var.time_zone
+      API_KEY_PARAMETER                   = local.api_key_parameter
+      DATABASE_URL                        = sensitive("auroradsql+psycopg://admin@${aws_dsql_cluster.main.identifier}.dsql.${data.aws_region.current.region}.on.aws/postgres")
+      FASTMCP_ENABLE_SUBSCRIPTIONS_LISTEN = "false"
+      TIME_ZONE                           = var.time_zone
     }
   }
 
